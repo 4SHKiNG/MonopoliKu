@@ -1,0 +1,13 @@
+{
+  "appId": "com.monopoliku.world",
+  "appName": "MonopoliKu",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "backgroundColor": "#071d49",
+    "allowMixedContent": true
+  }
+}
