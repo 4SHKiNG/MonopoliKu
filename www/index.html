@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MonopoliKu</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Peringatan jika dibuka di browser dalam posisi tegak -->
+  <div id="rotate-overlay" class="rotate-overlay">
+    <div class="rotate-box">
+      <div class="rotate-icon">📱</div>
+      <h2>Putar Layar ke Mendatar</h2>
+      <p>MonopoliKu dirancang untuk tampilan Landscape agar papan & kartu terlihat lega.</p>
+    </div>
+  </div>
+
+  <!-- Latar Meja Dinamis -->
+  <div class="bg-stage">
+    <div class="bg-spotlight"></div>
+    <div class="bg-pattern"></div>
+  </div>
+
+  <!-- LAYAR UTAMA (HOME) -->
+  <main id="screen-home" class="screen active">
+    <!-- BAR ATAS -->
+    <header class="top-bar">
+      <button id="btn-profile" class="profile-pill" aria-label="Edit Profil">
+        <div class="avatar-ring">
+          <span id="profile-avatar-display" class="avatar-emoji">🎩</span>
+        </div>
+        <div class="profile-meta">
+          <span id="profile-name-display" class="profile-name">Pemain 1</span>
+          <span class="profile-tag">EDISI KOTA DUNIA</span>
+        </div>
+      </button>
+
+      <div class="top-actions">
+        <button id="btn-sound-quick" class="icon-btn btn-blue" title="Suara">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-rules" class="icon-btn btn-amber" title="Aturan Main">
+          <span>📖</span>
+        </button>
+        <button id="btn-settings" class="icon-btn btn-slate" title="Pengaturan">
+          <span>⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- AREA TENGAH -->
+    <section class="home-stage">
+      <!-- Kiri: Emblem Logo + Kipas Kartu Kota Dunia -->
+      <div class="hero-left">
+        <div class="card-fan" aria-hidden="true">
+          <div class="mini-deed deed-1">
+            <div class="deed-band band-red"></div>
+            <div class="deed-city">TOKYO</div>
+            <div class="deed-price">$240</div>
+          </div>
+          <div class="mini-deed deed-2">
+            <div class="deed-band band-yellow"></div>
+            <div class="deed-city">PARIS</div>
+            <div class="deed-price">$280</div>
+          </div>
+          <div class="mini-deed deed-3">
+            <div class="deed-band band-green"></div>
+            <div class="deed-city">LONDON</div>
+            <div class="deed-price">$320</div>
+          </div>
+          <div class="mini-deed deed-4">
+            <div class="deed-band band-blue"></div>
+            <div class="deed-city">NEW YORK</div>
+            <div class="deed-price">$400</div>
+          </div>
+        </div>
+
+        <div class="logo-emblem">
+          <div class="logo-badge">
+            <span class="logo-shine"></span>
+            <h1 class="logo-text">Monopoli<span>Ku</span></h1>
+          </div>
+          <div class="logo-sub">OFFLINE • PASS &amp; PLAY • HOTSPOT</div>
+        </div>
+      </div>
+
+      <!-- Kanan: 3 Kartu Mode Utama ala UNO -->
+      <div class="mode-stack">
+        <button class="mode-card mode-green" data-mode="ai">
+          <div class="mode-gloss"></div>
+          <div class="mode-icon">🤖</div>
+          <div class="mode-info">
+            <h3>SOLO VS BOT</h3>
+            <p>Main offline melawan 1–3 Bot AI pintar</p>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+
+        <button class="mode-card mode-orange" data-mode="passplay">
+          <div class="mode-gloss"></div>
+          <div class="mode-icon">🎲</div>
+          <div class="mode-info">
+            <h3>PASS &amp; PLAY</h3>
+            <p>Main bergantian 2–4 orang di satu HP</p>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+
+        <button class="mode-card mode-purple" data-mode="hotspot">
+          <div class="mode-gloss"></div>
+          <div class="mode-icon">📡</div>
+          <div class="mode-info">
+            <h3>MABAR HOTSPOT</h3>
+            <p>Main bareng 2–4 HP tanpa kuota internet</p>
+          </div>
+          <div class="mode-arrow">▶</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- BAR BAWAH -->
+    <footer class="bottom-bar">
+      <span class="version-pill">v0.1 • Tahap 1: Fondasi &amp; UI</span>
+      <span class="hint-text">Tip: Tekan profil di kiri atas untuk ganti nama &amp; bidak favoritmu</span>
+    </footer>
+  </main>
+
+  <!-- ================= MODAL SETUP SOLO VS BOT ================= -->
+  <div id="modal-ai" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header header-green">
+        <h2>🤖 SOLO VS BOT</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label>Jumlah Total Pemain</label>
+          <div class="chip-group" data-group="aiCount">
+            <button class="chip" data-val="2">2 Pemain</button>
+            <button class="chip" data-val="3">3 Pemain</button>
+            <button class="chip active" data-val="4">4 Pemain</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label>Tingkat Kecerdasan Bot</label>
+          <div class="chip-group" data-group="aiLevel">
+            <button class="chip" data-val="easy">Santai</button>
+            <button class="chip active" data-val="medium">Pintar</button>
+            <button class="chip" data-val="hard">Pro</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <label>Modal Awal</label>
+          <div class="chip-group" data-group="startCash">
+            <button class="chip active" data-val="1500">$1.500 (Standar)</button>
+            <button class="chip" data-val="2000">$2.000 (Cepat)</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-green-solid" id="btn-start-ai">MULAI PERMAINAN ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL SETUP PASS & PLAY ================= -->
+  <div id="modal-passplay" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header header-orange">
+        <h2>🎲 PASS &amp; PLAY</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label>Jumlah Pemain</label>
+          <div class="chip-group" data-group="ppCount">
+            <button class="chip active" data-val="2">2 Pemain</button>
+            <button class="chip" data-val="3">3 Pemain</button>
+            <button class="chip" data-val="4">4 Pemain</button>
+          </div>
+        </div>
+        <div id="pp-players-list" class="players-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-orange-solid" id="btn-start-pp">MULAI PERMAINAN ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL MABAR HOTSPOT ================= -->
+  <div id="modal-hotspot" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header header-purple">
+        <h2>📡 MABAR HOTSPOT (OFFLINE)</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="host">BUAT ROOM (HOST)</button>
+          <button class="tab-btn" data-tab="join">GABUNG ROOM</button>
+        </div>
+
+        <div id="tab-host" class="tab-pane active">
+          <div class="hotspot-box">
+            <div class="radar-pulse">📡</div>
+            <div class="hotspot-desc">
+              <h4>Jadi Tuan Rumah Meja</h4>
+              <p>Nyalakan Hotspot HP (tanpa kuota), lalu klik tombol di bawah. Kode IP &amp; QR Room otomatis aktif di <strong>Tahap 5</strong>.</p>
+              <div class="ip-preview">Alamat Lokal: <code>192.168.43.1:8080</code></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-join" class="tab-pane">
+          <div class="setting-row">
+            <label>Alamat IP Host</label>
+            <input id="input-host-ip" type="text" class="text-input" value="192.168.43.1:8080" placeholder="Contoh: 192.168.43.1:8080" />
+          </div>
+          <p class="small-note">Pastikan HP-mu sudah terhubung ke Wi-Fi Hotspot milik Host sebelum bergabung.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-purple-solid" id="btn-start-hotspot">SIAPKAN LOBBY HOTSPOT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PROFIL ================= -->
+  <div id="modal-profile" class="modal-backdrop">
+    <div class="modal-card modal-sm">
+      <div class="modal-header header-blue">
+        <h2>👤 PROFIL PEMAIN</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <label>Nama Pemain</label>
+          <input id="input-profile-name" type="text" maxlength="14" class="text-input" placeholder="Masukkan nama..." />
+        </div>
+        <div class="setting-row">
+          <label>Pilih Bidak Favorit</label>
+          <div id="avatar-picker" class="avatar-picker"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="action-btn btn-green-solid" id="btn-save-profile">SIMPAN PROFIL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PENGATURAN ================= -->
+  <div id="modal-settings" class="modal-backdrop">
+    <div class="modal-card modal-sm">
+      <div class="modal-header header-slate">
+        <h2>⚙️ PENGATURAN</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="toggle-row">
+          <span>Efek Suara (SFX)</span>
+          <button id="toggle-sfx" class="switch on"><span></span></button>
+        </div>
+        <div class="toggle-row">
+          <span>Getaran HP (Haptics)</span>
+          <button id="toggle-vibe" class="switch on"><span></span></button>
+        </div>
+        <div class="toggle-row">
+          <span>Layar Penuh (Fullscreen)</span>
+          <button id="btn-fullscreen" class="mini-action-btn">Aktifkan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL ATURAN ================= -->
+  <div id="modal-rules" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header header-amber">
+        <h2>📖 ATURAN MONOPOLIKU</h2>
+        <button class="modal-close" data-close>✕</button>
+      </div>
+      <div class="modal-body rules-list">
+        <p><strong>1. Keliling Kota Dunia:</strong> Lempar 2 dadu, kumpulkan $200 setiap melewati petak MULAI, dan kuasai kota-kota ikonik seperti Tokyo, Paris, London, hingga New York.</p>
+        <p><strong>2. Monopoli &amp; Bangun:</strong> Kuasai semua kota dalam satu warna untuk membangun Rumah dan Hotel agar nilai sewa berlipat ganda.</p>
+        <p><strong>3. Fitur Lengkap:</strong> Mendukung sistem Lelang, Hipotek properti, Tukar/Trade antar pemain, Penjara, serta kartu Kesempatan &amp; Dana Umum.</p>
+        <p><strong>4. Menang:</strong> Jadilah satu-satunya pemain yang bertahan saat semua lawan bangkrut.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
