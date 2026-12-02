@@ -1,0 +1,61 @@
+name: Build APK MonopoliKu
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ambil Kode Repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Siapkan Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Dependensi Capacitor
+        run: npm install
+
+      - name: Buat Proyek Android
+        run: npx cap add android
+
+      - name: Konfigurasi Landscape & Izin Jaringan Hotspot
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = "android/app/src/main/AndroidManifest.xml";
+          let xml = fs.readFileSync(path, "utf8");
+          if (!xml.includes("screenOrientation")) {
+            xml = xml.replace("<activity", "<activity android:screenOrientation=\"sensorLandscape\"");
+          }
+          if (!xml.includes("usesCleartextTraffic")) {
+            xml = xml.replace("<application", "<application android:usesCleartextTraffic=\"true\"");
+          }
+          fs.writeFileSync(path, xml);
+          '
+
+      - name: Sinkronisasi File Web ke Android
+        run: npx cap sync android
+
+      - name: Compile APK (Debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Unggah File APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonopoliKu-Tahap1-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
