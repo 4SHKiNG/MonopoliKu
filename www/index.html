@@ -7,269 +7,484 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- Peringatan jika dibuka di browser dalam posisi tegak -->
+  <!-- Peringatan hanya jika dibuka di browser posisi tegak -->
   <div id="rotate-overlay" class="rotate-overlay">
     <div class="rotate-box">
-      <div class="rotate-icon">📱</div>
+      <div class="rotate-phone"></div>
       <h2>Putar Layar ke Mendatar</h2>
-      <p>MonopoliKu dirancang untuk tampilan Landscape agar papan & kartu terlihat lega.</p>
+      <p>MonopoliKu dirancang penuh dalam tampilan Landscape.</p>
     </div>
   </div>
 
-  <!-- Latar Meja Dinamis -->
-  <div class="bg-stage">
-    <div class="bg-spotlight"></div>
-    <div class="bg-pattern"></div>
-  </div>
+  <!-- =========================================================
+       LAYAR 1: SPLASH / LOADING SCREEN (GAYA MERAH + BOLA DUNIA)
+       ========================================================= -->
+  <section id="screen-splash" class="screen splash-screen active">
+    <!-- 4 Kartu Kota Melayang di Sudut -->
+    <div class="float-card fc-tl">
+      <div class="fc-band" style="background:#ef4444"></div>
+      <div class="fc-name">TOKYO</div>
+      <div class="fc-val">$240</div>
+    </div>
+    <div class="float-card fc-tr">
+      <div class="fc-band" style="background:#f59e0b"></div>
+      <div class="fc-name">PARIS</div>
+      <div class="fc-val">$280</div>
+    </div>
+    <div class="float-card fc-bl">
+      <div class="fc-band" style="background:#22c55e"></div>
+      <div class="fc-name">LONDON</div>
+      <div class="fc-val">$320</div>
+    </div>
+    <div class="float-card fc-br">
+      <div class="fc-band" style="background:#2563eb"></div>
+      <div class="fc-name">NEW YORK</div>
+      <div class="fc-val">$400</div>
+    </div>
 
-  <!-- LAYAR UTAMA (HOME) -->
-  <main id="screen-home" class="screen active">
-    <!-- BAR ATAS -->
-    <header class="top-bar">
-      <button id="btn-profile" class="profile-pill" aria-label="Edit Profil">
-        <div class="avatar-ring">
-          <span id="profile-avatar-display" class="avatar-emoji">🎩</span>
-        </div>
-        <div class="profile-meta">
-          <span id="profile-name-display" class="profile-name">Pemain 1</span>
-          <span class="profile-tag">EDISI KOTA DUNIA</span>
+    <!-- Emblem Tengah: Bola Dunia + Logo 3D MonopoliKu! -->
+    <div class="splash-center">
+      <div class="splash-halo"></div>
+      <svg class="splash-emblem-svg" viewBox="0 0 460 280" aria-label="MonopoliKu">
+        <defs>
+          <radialGradient id="globeSea" cx="42%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#1d6ce0"/>
+            <stop offset="100%" stop-color="#0d358c"/>
+          </radialGradient>
+          <linearGradient id="globeLand" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#a3e635"/>
+            <stop offset="100%" stop-color="#22c55e"/>
+          </linearGradient>
+          <linearGradient id="logoGold" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fff799"/>
+            <stop offset="48%" stop-color="#ffd41d"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+          <linearGradient id="redOval" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff3333"/>
+            <stop offset="100%" stop-color="#b91c1c"/>
+          </linearGradient>
+          <filter id="dropHard" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#450a0a" flood-opacity="0.55"/>
+          </filter>
+        </defs>
+
+        <!-- Siluet Kota Kecil di Atas Bola Dunia -->
+        <g transform="translate(230,136)">
+          <!-- Gedung belakang -->
+          <rect x="-66" y="-110" width="16" height="32" rx="2" fill="#f97316" opacity="0.85"/>
+          <rect x="-46" y="-118" width="20" height="38" rx="2" fill="#fb923c" opacity="0.9"/>
+          <rect x="26" y="-114" width="18" height="34" rx="2" fill="#fb923c" opacity="0.85"/>
+          <rect x="48" y="-102" width="14" height="26" rx="2" fill="#f97316" opacity="0.8"/>
+          <!-- Rumah utama di puncak -->
+          <path d="M-24 -100 L0 -122 L24 -100 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <rect x="-18" y="-100" width="36" height="28" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <rect x="-11" y="-92" width="9" height="9" rx="1" fill="#38bdf8"/>
+          <rect x="3" y="-92" width="9" height="9" rx="1" fill="#38bdf8"/>
+
+          <!-- Bola Dunia -->
+          <circle r="96" fill="url(#globeSea)" stroke="#ffffff" stroke-width="3" stroke-opacity="0.35"/>
+          <!-- Benua Hijau -->
+          <path d="M-74,-52 C-42,-88 22,-95 62,-62 C36,-42 12,-58 -10,-36 C-34,-12 -64,-22 -74,-52 Z" fill="url(#globeLand)"/>
+          <path d="M22,12 C58,4 88,24 84,52 C56,82 14,88 -6,66 C-14,42 2,20 22,12 Z" fill="url(#globeLand)"/>
+          <path d="M-86,18 C-62,8 -42,26 -46,56 C-68,68 -86,44 -86,18 Z" fill="url(#globeLand)"/>
+
+          <!-- Oval Merah Miring ala UNO -->
+          <ellipse cx="0" cy="4" rx="116" ry="62" transform="rotate(-18)" fill="url(#redOval)" stroke="#ffffff" stroke-width="4" filter="url(#dropHard)"/>
+        </g>
+
+        <!-- Teks Logo 3D MonopoliKu! -->
+        <g transform="translate(230,152) rotate(-13)" filter="url(#dropHard)">
+          <!-- Outline Putih Luar -->
+          <text x="0" y="0" text-anchor="middle" font-family="'Arial Black','Trebuchet MS',sans-serif" font-weight="900" font-size="60" letter-spacing="-1"
+            fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round" paint-order="stroke">MonopoliKu!</text>
+          <!-- Outline Hitam Tebal -->
+          <text x="0" y="0" text-anchor="middle" font-family="'Arial Black','Trebuchet MS',sans-serif" font-weight="900" font-size="60" letter-spacing="-1"
+            fill="#111827" stroke="#111827" stroke-width="11" stroke-linejoin="round" paint-order="stroke">MonopoliKu!</text>
+          <!-- Isi Emas Mengilap -->
+          <text x="0" y="-2" text-anchor="middle" font-family="'Arial Black','Trebuchet MS',sans-serif" font-weight="900" font-size="60" letter-spacing="-1"
+            fill="url(#logoGold)">MonopoliKu!</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Loading Bar Emas + Tips -->
+    <div class="splash-footer">
+      <div class="loading-track">
+        <div id="splash-progress" class="loading-fill"></div>
+      </div>
+      <p id="splash-tip" class="splash-tip">Menyiapkan peta Kota Dunia...</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYAR 2: LOBI UTAMA (GAYA KARTU VERTIKAL + BOLA DUNIA)
+       ========================================================= -->
+  <section id="screen-home" class="screen home-screen">
+    <!-- Bola Dunia Latar Bawah (Sama seperti referensi UNO) -->
+    <div class="home-globe-bg" aria-hidden="true">
+      <svg viewBox="0 0 600 320" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <radialGradient id="bgGlobeBlue" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="55%" stop-color="#1d5fd6"/>
+            <stop offset="100%" stop-color="#0b2870"/>
+          </radialGradient>
+        </defs>
+        <g transform="translate(300,325)">
+          <circle r="245" fill="url(#bgGlobeBlue)"/>
+          <!-- Pohon/bukit siluet di lingkar atas globe -->
+          <path d="M-210,-125 C-140,-215 -35,-248 65,-238 C140,-228 195,-178 228,-108 C155,-95 105,-145 25,-120 C-55,-95 -125,-140 -210,-125 Z" fill="#22c55e" opacity="0.88"/>
+          <path d="M-165,-40 C-75,-85 40,-70 125,-18 C95,60 -85,70 -165,-40 Z" fill="#16a34a" opacity="0.78"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Bar Atas Bersih (Tanpa Koin/Toko) -->
+    <header class="home-top">
+      <button id="btn-open-profile" class="avatar-header-btn">
+        <div id="home-avatar-box" class="avatar-square"></div>
+        <div class="player-pill">
+          <span id="home-player-name" class="player-pill-name">Pemain 1</span>
+          <span class="player-pill-sub">KOTA DUNIA</span>
         </div>
       </button>
 
-      <div class="top-actions">
-        <button id="btn-sound-quick" class="icon-btn btn-blue" title="Suara">
-          <span id="sound-icon">🔊</span>
-        </button>
-        <button id="btn-rules" class="icon-btn btn-amber" title="Aturan Main">
-          <span>📖</span>
-        </button>
-        <button id="btn-settings" class="icon-btn btn-slate" title="Pengaturan">
-          <span>⚙️</span>
-        </button>
+      <div class="home-top-right">
+        <div class="mode-badge-top">OFFLINE • HOTSPOT</div>
       </div>
     </header>
 
-    <!-- AREA TENGAH -->
-    <section class="home-stage">
-      <!-- Kiri: Emblem Logo + Kipas Kartu Kota Dunia -->
-      <div class="hero-left">
-        <div class="card-fan" aria-hidden="true">
-          <div class="mini-deed deed-1">
-            <div class="deed-band band-red"></div>
-            <div class="deed-city">TOKYO</div>
-            <div class="deed-price">$240</div>
-          </div>
-          <div class="mini-deed deed-2">
-            <div class="deed-band band-yellow"></div>
-            <div class="deed-city">PARIS</div>
-            <div class="deed-price">$280</div>
-          </div>
-          <div class="mini-deed deed-3">
-            <div class="deed-band band-green"></div>
-            <div class="deed-city">LONDON</div>
-            <div class="deed-price">$320</div>
-          </div>
-          <div class="mini-deed deed-4">
-            <div class="deed-band band-blue"></div>
-            <div class="deed-city">NEW YORK</div>
-            <div class="deed-price">$400</div>
+    <!-- 4 KARTU MODE VERTIKAL BERBINGKAI PUTIH TEBAL -->
+    <main class="cards-carousel">
+      <!-- Kartu 1: KLASIK (Kiri) -->
+      <button class="game-card card-side card-classic" data-launch="classic">
+        <div class="card-inner">
+          <div class="card-oval oval-classic"></div>
+          <svg class="card-art" viewBox="0 0 120 80">
+            <rect x="18" y="16" width="38" height="52" rx="6" transform="rotate(-14 37 42)" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+            <rect x="41" y="10" width="38" height="52" rx="6" fill="#22c55e" stroke="#fff" stroke-width="3"/>
+            <rect x="64" y="16" width="38" height="52" rx="6" transform="rotate(14 83 42)" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+            <rect x="41" y="10" width="38" height="14" rx="3" fill="#fde047"/>
+          </svg>
+          <div class="card-title-stack">
+            <span class="ct-main">KLASIK</span>
+            <span class="ct-sub">VS BOT</span>
           </div>
         </div>
+      </button>
 
-        <div class="logo-emblem">
-          <div class="logo-badge">
-            <span class="logo-shine"></span>
-            <h1 class="logo-text">Monopoli<span>Ku</span></h1>
+      <!-- Kartu 2: MODE CEPAT (Tengah Kiri - Lebih Besar) -->
+      <button class="game-card card-hero card-wild" data-launch="fast">
+        <div class="card-inner">
+          <div class="card-oval oval-red"></div>
+          <svg class="card-brand-mini" viewBox="0 0 160 64">
+            <g transform="translate(80,44) rotate(-10)">
+              <text x="0" y="0" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="25" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round" paint-order="stroke">MONOPOLI</text>
+              <text x="0" y="0" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="25" fill="#111" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">MONOPOLI</text>
+              <text x="0" y="-1" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="25" fill="#ffd41d">MONOPOLI</text>
+            </g>
+          </svg>
+          <div class="card-title-stack">
+            <span class="ct-main">MODE</span>
+            <span class="ct-main">CEPAT</span>
+            <span class="ct-pill">BOT PRO</span>
           </div>
-          <div class="logo-sub">OFFLINE • PASS &amp; PLAY • HOTSPOT</div>
         </div>
+      </button>
+
+      <!-- Kartu 3: PASS & PLAY (Tengah Kanan - Lebih Besar) -->
+      <button class="game-card card-hero card-fun" data-launch="passplay">
+        <div class="card-inner">
+          <div class="fun-grid-bg"></div>
+          <div class="card-oval oval-cream"></div>
+          <svg class="card-art" viewBox="0 0 120 72">
+            <!-- Sepasang Dadu 3D -->
+            <g transform="translate(22,10) rotate(-12)">
+              <rect width="38" height="38" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="11" cy="11" r="3.5" fill="#ef4444"/>
+              <circle cx="27" cy="27" r="3.5" fill="#ef4444"/>
+              <circle cx="19" cy="19" r="3.5" fill="#ef4444"/>
+            </g>
+            <g transform="translate(60,18) rotate(11)">
+              <rect width="38" height="38" rx="8" fill="#fde047" stroke="#0f172a" stroke-width="3"/>
+              <circle cx="11" cy="11" r="3.2" fill="#0f172a"/>
+              <circle cx="27" cy="11" r="3.2" fill="#0f172a"/>
+              <circle cx="11" cy="27" r="3.2" fill="#0f172a"/>
+              <circle cx="27" cy="27" r="3.2" fill="#0f172a"/>
+            </g>
+          </svg>
+          <div class="card-title-stack dark-ink">
+            <span class="ct-main">PASS &amp;</span>
+            <span class="ct-main">PLAY</span>
+            <span class="ct-pill pill-blue">1 HP • 2-4P</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Kartu 4: MEJA HOTSPOT (Kanan) -->
+      <button class="game-card card-side card-private" data-launch="hotspot">
+        <div class="card-ribbon">OFFLINE</div>
+        <div class="card-inner">
+          <div class="card-oval oval-green"></div>
+          <svg class="card-art" viewBox="0 0 120 80">
+            <!-- Rumah + Gelombang Hotspot -->
+            <path d="M60 12 L94 38 L86 38 L86 68 L34 68 L34 38 L26 38 Z" fill="#bef264" stroke="#14532d" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M48 48 A16 16 0 0 1 72 48" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M53 55 A9 9 0 0 1 67 55" fill="none" stroke="#14532d" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="60" cy="62" r="3.5" fill="#14532d"/>
+          </svg>
+          <div class="card-title-stack">
+            <span class="ct-main">MEJA</span>
+            <span class="ct-sub">HOTSPOT</span>
+          </div>
+        </div>
+      </button>
+    </main>
+
+    <!-- BAR IKON BAWAH ALA UNO -->
+    <footer class="home-bottom">
+      <button id="btn-open-settings" class="dock-btn">
+        <svg class="dock-svg" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" fill="#f97316" stroke="#fff" stroke-width="3"/>
+          <path d="M32 14 L36 14 L38 20 L43 22 L48 18 L51 21 L47 26 L49 31 L55 33 L55 37 L49 39 L47 44 L51 49 L48 52 L43 48 L38 50 L36 56 L32 56 L30 50 L25 48 L20 52 L17 49 L21 44 L19 39 L13 37 L13 33 L19 31 L21 26 L17 21 L20 18 L25 22 L30 20 Z" transform="translate(-2,-3)" fill="#fde047" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="8" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/>
+        </svg>
+        <span>PENGATURAN</span>
+      </button>
+
+      <div class="dock-center">
+        <button id="btn-open-avatars" class="dock-btn">
+          <svg class="dock-svg" viewBox="0 0 64 64">
+            <rect x="8" y="8" width="48" height="48" rx="14" fill="#3b82f6" stroke="#fff" stroke-width="3"/>
+            <circle cx="32" cy="26" r="10" fill="#fde047" stroke="#1e3a8a" stroke-width="2.5"/>
+            <path d="M16 49 C18 39 46 39 48 49" fill="#fde047" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span>KARAKTER</span>
+        </button>
+
+        <button id="btn-open-rules" class="dock-btn">
+          <svg class="dock-svg" viewBox="0 0 64 64">
+            <rect x="11" y="9" width="42" height="46" rx="9" fill="#ef4444" stroke="#fff" stroke-width="3"/>
+            <rect x="19" y="17" width="26" height="6" rx="3" fill="#fde047"/>
+            <rect x="19" y="28" width="26" height="4" rx="2" fill="#fff"/>
+            <rect x="19" y="36" width="20" height="4" rx="2" fill="#fff"/>
+            <rect x="19" y="44" width="24" height="4" rx="2" fill="#fff"/>
+          </svg>
+          <span>ATURAN</span>
+        </button>
+
+        <button id="btn-toggle-music-dock" class="dock-btn">
+          <svg class="dock-svg" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="25" fill="#8b5cf6" stroke="#fff" stroke-width="3"/>
+            <path d="M26 42 V21 L44 17 V38" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="43" r="6" fill="#fde047"/>
+            <circle cx="40" cy="39" r="6" fill="#fde047"/>
+            <line id="music-slash" x1="14" y1="14" x2="50" y2="50" stroke="#ef4444" stroke-width="5" stroke-linecap="round" style="display:none"/>
+          </svg>
+          <span id="dock-music-label">MUSIK ON</span>
+        </button>
+
+        <button id="btn-toggle-sfx-dock" class="dock-btn">
+          <svg class="dock-svg" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="25" fill="#10b981" stroke="#fff" stroke-width="3"/>
+            <path d="M18 26 H26 L36 18 V46 L26 38 H18 Z" fill="#fff" stroke="#065f46" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M42 24 C46 28 46 36 42 40" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+            <line id="sfx-slash" x1="14" y1="14" x2="50" y2="50" stroke="#ef4444" stroke-width="5" stroke-linecap="round" style="display:none"/>
+          </svg>
+          <span id="dock-sfx-label">SFX ON</span>
+        </button>
       </div>
 
-      <!-- Kanan: 3 Kartu Mode Utama ala UNO -->
-      <div class="mode-stack">
-        <button class="mode-card mode-green" data-mode="ai">
-          <div class="mode-gloss"></div>
-          <div class="mode-icon">🤖</div>
-          <div class="mode-info">
-            <h3>SOLO VS BOT</h3>
-            <p>Main offline melawan 1–3 Bot AI pintar</p>
-          </div>
-          <div class="mode-arrow">▶</div>
-        </button>
-
-        <button class="mode-card mode-orange" data-mode="passplay">
-          <div class="mode-gloss"></div>
-          <div class="mode-icon">🎲</div>
-          <div class="mode-info">
-            <h3>PASS &amp; PLAY</h3>
-            <p>Main bergantian 2–4 orang di satu HP</p>
-          </div>
-          <div class="mode-arrow">▶</div>
-        </button>
-
-        <button class="mode-card mode-purple" data-mode="hotspot">
-          <div class="mode-gloss"></div>
-          <div class="mode-icon">📡</div>
-          <div class="mode-info">
-            <h3>MABAR HOTSPOT</h3>
-            <p>Main bareng 2–4 HP tanpa kuota internet</p>
-          </div>
-          <div class="mode-arrow">▶</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- BAR BAWAH -->
-    <footer class="bottom-bar">
-      <span class="version-pill">v0.1 • Tahap 1: Fondasi &amp; UI</span>
-      <span class="hint-text">Tip: Tekan profil di kiri atas untuk ganti nama &amp; bidak favoritmu</span>
+      <div class="dock-spacer"></div>
     </footer>
-  </main>
+  </section>
 
-  <!-- ================= MODAL SETUP SOLO VS BOT ================= -->
-  <div id="modal-ai" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header header-green">
-        <h2>🤖 SOLO VS BOT</h2>
-        <button class="modal-close" data-close>✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="setting-row">
-          <label>Jumlah Total Pemain</label>
-          <div class="chip-group" data-group="aiCount">
-            <button class="chip" data-val="2">2 Pemain</button>
-            <button class="chip" data-val="3">3 Pemain</button>
-            <button class="chip active" data-val="4">4 Pemain</button>
-          </div>
-        </div>
-
-        <div class="setting-row">
-          <label>Tingkat Kecerdasan Bot</label>
-          <div class="chip-group" data-group="aiLevel">
-            <button class="chip" data-val="easy">Santai</button>
-            <button class="chip active" data-val="medium">Pintar</button>
-            <button class="chip" data-val="hard">Pro</button>
-          </div>
-        </div>
-
-        <div class="setting-row">
-          <label>Modal Awal</label>
-          <div class="chip-group" data-group="startCash">
-            <button class="chip active" data-val="1500">$1.500 (Standar)</button>
-            <button class="chip" data-val="2000">$2.000 (Cepat)</button>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="action-btn btn-green-solid" id="btn-start-ai">MULAI PERMAINAN ▶</button>
-      </div>
+  <!-- =========================================================
+       LAYAR 3: RUANG TUNGGU MEJA HIJAU (SEPERTI FINDING PLAYERS)
+       ========================================================= -->
+  <section id="screen-lobby" class="screen table-room-screen">
+    <!-- Latar Ruangan Kayu + 4 Kursi + Meja Bundar Hijau -->
+    <div class="room-bg" aria-hidden="true">
+      <div class="chair chair-tl"></div>
+      <div class="chair chair-tr"></div>
+      <div class="chair chair-bl"></div>
+      <div class="chair chair-br"></div>
+      <div class="felt-table"></div>
     </div>
-  </div>
 
-  <!-- ================= MODAL SETUP PASS & PLAY ================= -->
-  <div id="modal-passplay" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header header-orange">
-        <h2>🎲 PASS &amp; PLAY</h2>
-        <button class="modal-close" data-close>✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="setting-row">
-          <label>Jumlah Pemain</label>
-          <div class="chip-group" data-group="ppCount">
-            <button class="chip active" data-val="2">2 Pemain</button>
-            <button class="chip" data-val="3">3 Pemain</button>
-            <button class="chip" data-val="4">4 Pemain</button>
-          </div>
+    <header class="lobby-top">
+      <button id="btn-lobby-back" class="back-pill">
+        <span class="back-arrow">◀</span>
+        <span id="lobby-mode-label">KLASIK • VS BOT</span>
+      </button>
+
+      <div class="lobby-controls-right">
+        <div class="count-pills" id="lobby-count-pills">
+          <button class="cpill" data-pcount="2">2P</button>
+          <button class="cpill" data-pcount="3">3P</button>
+          <button class="cpill active" data-pcount="4">4P</button>
         </div>
-        <div id="pp-players-list" class="players-grid"></div>
       </div>
-      <div class="modal-footer">
-        <button class="action-btn btn-orange-solid" id="btn-start-pp">MULAI PERMAINAN ▶</button>
-      </div>
+    </header>
+
+    <div class="lobby-heading">
+      <h2 id="lobby-status-title">Siapkan Pemain di Meja</h2>
     </div>
-  </div>
 
-  <!-- ================= MODAL MABAR HOTSPOT ================= -->
-  <div id="modal-hotspot" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header header-purple">
-        <h2>📡 MABAR HOTSPOT (OFFLINE)</h2>
-        <button class="modal-close" data-close>✕</button>
+    <!-- 2 Slot Kiri | Tumpukan Kartu & Tombol Mulai Tengah | 2 Slot Kanan -->
+    <main class="lobby-arena">
+      <div class="slot-col">
+        <div class="player-slot" id="slot-0"></div>
+        <div class="player-slot" id="slot-1"></div>
       </div>
-      <div class="modal-body">
-        <div class="tab-bar">
-          <button class="tab-btn active" data-tab="host">BUAT ROOM (HOST)</button>
-          <button class="tab-btn" data-tab="join">GABUNG ROOM</button>
-        </div>
 
-        <div id="tab-host" class="tab-pane active">
-          <div class="hotspot-box">
-            <div class="radar-pulse">📡</div>
-            <div class="hotspot-desc">
-              <h4>Jadi Tuan Rumah Meja</h4>
-              <p>Nyalakan Hotspot HP (tanpa kuota), lalu klik tombol di bawah. Kode IP &amp; QR Room otomatis aktif di <strong>Tahap 5</strong>.</p>
-              <div class="ip-preview">Alamat Lokal: <code>192.168.43.1:8080</code></div>
-            </div>
+      <div class="lobby-center-hub">
+        <!-- Tumpukan Kartu 3D Miring ala UNO -->
+        <div class="deck-3d">
+          <div class="deck-base"></div>
+          <div class="deck-top">
+            <div class="deck-oval"></div>
+            <span>MonopoliKu</span>
           </div>
         </div>
 
-        <div id="tab-join" class="tab-pane">
-          <div class="setting-row">
-            <label>Alamat IP Host</label>
-            <input id="input-host-ip" type="text" class="text-input" value="192.168.43.1:8080" placeholder="Contoh: 192.168.43.1:8080" />
+        <!-- Panel Hotspot Khusus jika Mode Hotspot -->
+        <div id="hotspot-inline-panel" class="hotspot-inline" style="display:none">
+          <div class="hs-tabs">
+            <button class="hs-tab active" data-hs="host">HOST</button>
+            <button class="hs-tab" data-hs="join">GABUNG</button>
           </div>
-          <p class="small-note">Pastikan HP-mu sudah terhubung ke Wi-Fi Hotspot milik Host sebelum bergabung.</p>
+          <div id="hs-host-info" class="hs-info">IP: <b>192.168.43.1:8080</b></div>
+          <input id="hs-join-input" class="hs-input" type="text" value="192.168.43.1:8080" style="display:none" />
         </div>
+
+        <button id="btn-launch-match" class="big-play-btn">MAIN SEKARANG</button>
       </div>
-      <div class="modal-footer">
-        <button class="action-btn btn-purple-solid" id="btn-start-hotspot">SIAPKAN LOBBY HOTSPOT</button>
+
+      <div class="slot-col">
+        <div class="player-slot" id="slot-2"></div>
+        <div class="player-slot" id="slot-3"></div>
       </div>
+    </main>
+
+    <footer class="lobby-footer">
+      <p id="lobby-tip">Tips: Ketuk slot pemain untuk mengganti nama atau karakter sebelum bermain.</p>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       LAYAR 4: TRANSISI VS DIAGONAL (PINK VS BIRU)
+       ========================================================= -->
+  <section id="screen-vs" class="screen vs-screen">
+    <div class="vs-split-bg">
+      <div class="vs-beam"></div>
     </div>
-  </div>
 
-  <!-- ================= MODAL PROFIL ================= -->
+    <div class="vs-content">
+      <div id="vs-left-team" class="vs-side vs-left"></div>
+
+      <div class="vs-emblem-wrap">
+        <div class="vs-burst"></div>
+        <svg class="vs-svg" viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id="vGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="50%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#dc2626"/>
+            </linearGradient>
+            <linearGradient id="sGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7dd3fc"/>
+              <stop offset="50%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+          <text x="64" y="102" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="88" font-style="italic"
+            fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" paint-order="stroke">V</text>
+          <text x="64" y="102" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="88" font-style="italic"
+            fill="url(#vGrad)" stroke="#7f1d1d" stroke-width="5" stroke-linejoin="round" paint-order="stroke">V</text>
+
+          <text x="116" y="148" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="88" font-style="italic"
+            fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" paint-order="stroke">S</text>
+          <text x="116" y="148" text-anchor="middle" font-family="'Arial Black',sans-serif" font-weight="900" font-size="88" font-style="italic"
+            fill="url(#sGrad)" stroke="#1e3a8a" stroke-width="5" stroke-linejoin="round" paint-order="stroke">S</text>
+        </svg>
+      </div>
+
+      <div id="vs-right-team" class="vs-side vs-right"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYAR 5: PRATINJAU MEJA GAME (SIAP UNTUK PAPAN TAHAP 2)
+       ========================================================= -->
+  <section id="screen-table-preview" class="screen table-room-screen">
+    <div class="room-bg" aria-hidden="true">
+      <div class="chair chair-tl"></div>
+      <div class="chair chair-tr"></div>
+      <div class="chair chair-bl"></div>
+      <div class="chair chair-br"></div>
+      <div class="felt-table"></div>
+    </div>
+
+    <div class="preview-hud">
+      <div class="preview-top-left">00:00 • PUTARAN 1</div>
+      <button id="btn-exit-preview" class="preview-exit-btn">KEMBALI KE LOBI</button>
+
+      <div id="preview-corners" class="preview-corners"></div>
+
+      <div class="preview-center-board">
+        <h3>MEJA MONOPOLIKU SIAP</h3>
+        <p>Tampilan fullscreen, alur lobi, dan transisi VS sudah terhubung. Lanjut ke <b>Tahap 2</b> untuk memasang Papan 40 Petak Kota Dunia, Dadu 3D, dan Bidak di area ini.</p>
+      </div>
+
+      <!-- Tombol Merah 3D Bulat ala CALL UNO -> LEMPAR DADU -->
+      <button id="btn-demo-roll" class="uno-red-orb">
+        <span class="orb-small">LEMPAR</span>
+        <span class="orb-big">DADU</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MODAL PROFIL & KARAKTER ================= -->
   <div id="modal-profile" class="modal-backdrop">
-    <div class="modal-card modal-sm">
-      <div class="modal-header header-blue">
-        <h2>👤 PROFIL PEMAIN</h2>
-        <button class="modal-close" data-close>✕</button>
+    <div class="modal-box">
+      <div class="modal-head head-blue">
+        <h3>PROFIL &amp; KARAKTER</h3>
+        <button class="modal-x" data-close>✕</button>
       </div>
-      <div class="modal-body">
-        <div class="setting-row">
-          <label>Nama Pemain</label>
-          <input id="input-profile-name" type="text" maxlength="14" class="text-input" placeholder="Masukkan nama..." />
-        </div>
-        <div class="setting-row">
-          <label>Pilih Bidak Favorit</label>
-          <div id="avatar-picker" class="avatar-picker"></div>
-        </div>
+      <div class="modal-content">
+        <label class="field-label">NAMA PEMAIN</label>
+        <input id="input-player-name" class="field-input" type="text" maxlength="12" />
+        <label class="field-label">PILIH KARAKTER</label>
+        <div id="char-grid" class="char-grid"></div>
       </div>
-      <div class="modal-footer">
-        <button class="action-btn btn-green-solid" id="btn-save-profile">SIMPAN PROFIL</button>
+      <div class="modal-foot">
+        <button id="btn-save-profile" class="modal-save-btn">SIMPAN</button>
       </div>
     </div>
   </div>
 
   <!-- ================= MODAL PENGATURAN ================= -->
   <div id="modal-settings" class="modal-backdrop">
-    <div class="modal-card modal-sm">
-      <div class="modal-header header-slate">
-        <h2>⚙️ PENGATURAN</h2>
-        <button class="modal-close" data-close>✕</button>
+    <div class="modal-box modal-compact">
+      <div class="modal-head head-orange">
+        <h3>PENGATURAN</h3>
+        <button class="modal-x" data-close>✕</button>
       </div>
-      <div class="modal-body">
-        <div class="toggle-row">
+      <div class="modal-content">
+        <div class="set-row">
+          <span>Musik Lobi</span>
+          <button id="sw-music" class="sw on"><span></span></button>
+        </div>
+        <div class="set-row">
           <span>Efek Suara (SFX)</span>
-          <button id="toggle-sfx" class="switch on"><span></span></button>
+          <button id="sw-sfx" class="sw on"><span></span></button>
         </div>
-        <div class="toggle-row">
-          <span>Getaran HP (Haptics)</span>
-          <button id="toggle-vibe" class="switch on"><span></span></button>
-        </div>
-        <div class="toggle-row">
-          <span>Layar Penuh (Fullscreen)</span>
-          <button id="btn-fullscreen" class="mini-action-btn">Aktifkan</button>
+        <div class="set-row">
+          <span>Getaran HP</span>
+          <button id="sw-vibe" class="sw on"><span></span></button>
         </div>
       </div>
     </div>
@@ -277,21 +492,19 @@
 
   <!-- ================= MODAL ATURAN ================= -->
   <div id="modal-rules" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-header header-amber">
-        <h2>📖 ATURAN MONOPOLIKU</h2>
-        <button class="modal-close" data-close>✕</button>
+    <div class="modal-box">
+      <div class="modal-head head-red">
+        <h3>ATURAN MONOPOLIKU</h3>
+        <button class="modal-x" data-close>✕</button>
       </div>
-      <div class="modal-body rules-list">
-        <p><strong>1. Keliling Kota Dunia:</strong> Lempar 2 dadu, kumpulkan $200 setiap melewati petak MULAI, dan kuasai kota-kota ikonik seperti Tokyo, Paris, London, hingga New York.</p>
-        <p><strong>2. Monopoli &amp; Bangun:</strong> Kuasai semua kota dalam satu warna untuk membangun Rumah dan Hotel agar nilai sewa berlipat ganda.</p>
-        <p><strong>3. Fitur Lengkap:</strong> Mendukung sistem Lelang, Hipotek properti, Tukar/Trade antar pemain, Penjara, serta kartu Kesempatan &amp; Dana Umum.</p>
-        <p><strong>4. Menang:</strong> Jadilah satu-satunya pemain yang bertahan saat semua lawan bangkrut.</p>
+      <div class="modal-content rules-text">
+        <p><b>• Kota Dunia:</b> Jelajahi 40 petak mulai dari Tokyo, Paris, London, hingga New York dan terima $200 setiap melewati MULAI.</p>
+        <p><b>• Monopoli Lengkap:</b> Mendukung bangun Rumah &amp; Hotel, Lelang, Hipotek, Tukar/Trade properti, Penjara, serta kartu Kesempatan &amp; Dana Umum.</p>
+        <p><b>• Mode Bebas Biaya:</b> Tanpa koin, tanpa iklan, 100% bisa dimainkan Offline (vs Bot / Pass &amp; Play) dan Mabar lewat Hotspot.</p>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFIKASI -->
   <div id="toast" class="toast"></div>
 
   <script src="js/audio.js"></script>
