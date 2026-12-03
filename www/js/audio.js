@@ -1,76 +1,152 @@
 const SoundEngine = (() => {
   let ctx = null;
-  let sfxEnabled = true;
-  let vibeEnabled = true;
+  let sfxOn = true;
+  let musicOn = true;
+  let vibeOn = true;
+  let bgmTimer = null;
+  let bgmStep = 0;
 
-  function ensureContext() {
+  function initCtx() {
     if (!ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) ctx = new AudioCtx();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) ctx = new AC();
     }
-    if (ctx && ctx.state === 'suspended') {
-      ctx.resume();
-    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
   }
 
-  function playTone({ freq = 520, endFreq = null, duration = 0.08, type = 'triangle', volume = 0.16, delay = 0 }) {
-    if (!sfxEnabled) return;
-    ensureContext();
+  function playNote(freq, dur, type = 'sine', vol = 0.12, delay = 0, endFreq = null) {
     if (!ctx) return;
-
-    const now = ctx.currentTime + delay;
+    const t = ctx.currentTime + delay;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-
     osc.type = type;
-    osc.frequency.setValueAtTime(freq, now);
-    if (endFreq) {
-      osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
-    }
+    osc.frequency.setValueAtTime(freq, t);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
 
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(volume, now + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + duration + 0.02);
+    osc.start(t);
+    osc.stop(t + dur + 0.02);
   }
 
-  function vibrate(ms = 12) {
-    if (vibeEnabled && navigator.vibrate) {
-      navigator.vibrate(ms);
+  function playNoise(dur, filterFreq, vol = 0.12, delay = 0) {
+    if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const bufferSize = Math.floor(ctx.sampleRate * dur);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(filterFreq, t);
+    filter.Q.value = 1.4;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(t);
+    noise.stop(t + dur + 0.02);
+  }
+
+  // Musik Lobi Kasual Ceria (Gaya Marimba / Board Game)
+  const MELODY = [
+    523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 659.25,
+    523.25, 0, 440.00, 523.25, 587.33, 0, 783.99, 0
+  ];
+  const BASS = [
+    261.63, 0, 0, 0, 196.00, 0, 0, 0,
+    220.00, 0, 0, 0, 196.00, 0, 246.94, 0
+  ];
+
+  function startBgm() {
+    if (!musicOn || bgmTimer) return;
+    initCtx();
+    if (!ctx) return;
+    bgmTimer = setInterval(() => {
+      if (!musicOn || !ctx || ctx.state !== 'running') return;
+      const m = MELODY[bgmStep % MELODY.length];
+      const b = BASS[bgmStep % BASS.length];
+      if (m) playNote(m, 0.19, 'triangle', 0.045, 0);
+      if (b) playNote(b, 0.28, 'sine', 0.055, 0);
+      bgmStep++;
+    }, 215);
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer);
+      bgmTimer = null;
     }
   }
 
+  function vibe(ms) {
+    if (vibeOn && navigator.vibrate) navigator.vibrate(ms);
+  }
+
   return {
-    setConfig(sfx, vibe) {
-      sfxEnabled = sfx;
-      vibeEnabled = vibe;
+    unlock() {
+      initCtx();
+      if (musicOn) startBgm();
     },
-    click() {
-      playTone({ freq: 580, endFreq: 760, duration: 0.065, type: 'triangle', volume: 0.16 });
-      vibrate(10);
+    setConfig({ sfx, music, vibe: v }) {
+      if (typeof sfx === 'boolean') sfxOn = sfx;
+      if (typeof v === 'boolean') vibeOn = v;
+      if (typeof music === 'boolean') {
+        musicOn = music;
+        if (musicOn) startBgm();
+        else stopBgm();
+      }
     },
-    pop() {
-      playTone({ freq: 420, endFreq: 860, duration: 0.09, type: 'sine', volume: 0.18 });
-      vibrate(14);
+    cardTap() {
+      if (!sfxOn) return;
+      initCtx();
+      playNoise(0.06, 2200, 0.09);
+      playNote(480, 0.09, 'sine', 0.16, 0, 860);
+      playNote(720, 0.06, 'triangle', 0.08, 0.03, 980);
+      vibe(14);
+    },
+    uiClick() {
+      if (!sfxOn) return;
+      initCtx();
+      playNote(540, 0.065, 'sine', 0.14, 0, 760);
+      vibe(10);
     },
     back() {
-      playTone({ freq: 480, endFreq: 300, duration: 0.08, type: 'triangle', volume: 0.14 });
-      vibrate(8);
+      if (!sfxOn) return;
+      initCtx();
+      playNote(520, 0.08, 'sine', 0.12, 0, 310);
+      vibe(8);
     },
-    confirm() {
-      playTone({ freq: 523.25, duration: 0.09, type: 'triangle', volume: 0.18, delay: 0 });
-      playTone({ freq: 659.25, duration: 0.09, type: 'triangle', volume: 0.18, delay: 0.07 });
-      playTone({ freq: 783.99, duration: 0.16, type: 'triangle', volume: 0.2, delay: 0.14 });
-      vibrate(22);
+    vsImpact() {
+      if (!sfxOn) return;
+      initCtx();
+      playNoise(0.28, 700, 0.22);
+      playNote(180, 0.34, 'sawtooth', 0.15, 0, 58);
+      playNote(523.25, 0.12, 'triangle', 0.15, 0.08);
+      playNote(659.25, 0.12, 'triangle', 0.15, 0.16);
+      playNote(1046.5, 0.32, 'triangle', 0.18, 0.24);
+      vibe(35);
     },
-    toggle(isOn) {
-      playTone({ freq: isOn ? 460 : 620, endFreq: isOn ? 720 : 380, duration: 0.08, type: 'sine', volume: 0.14 });
-      vibrate(10);
+    diceShake() {
+      if (!sfxOn) return;
+      initCtx();
+      for (let i = 0; i < 4; i++) {
+        playNoise(0.045, 1600 + i * 280, 0.12, i * 0.06);
+        playNote(320 + i * 70, 0.04, 'triangle', 0.09, i * 0.06);
+      }
+      vibe(20);
     }
   };
 })();
